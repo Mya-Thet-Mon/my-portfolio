@@ -1,0 +1,309 @@
+<!DOCTYPE ahtml>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mya's Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2k4vDGHxH4/o1z0d6/5+L5j/F8k/d/N7t3/e+P2lA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Google Fonts for Inter (body) and Playfair Display (headings) -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap">
+    <style>
+        /* Define the core color variables from the new palette */
+        :root {
+            --color-dark-blue: #1E0F75;
+            --color-medium-blue: #1C1DAB;
+            --color-light-blue: #3785D8;
+            --color-lavender: #BF8CE1;
+            --color-very-light-blue: #CBD8E8;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #1f2937;
+            overflow-x: hidden;
+            /* New blue and lavender background gradient */
+            background: linear-gradient(135deg, var(--color-dark-blue), var(--color-lavender));
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+        
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .gradient-text {
+            /* Now using a solid color for better readability against the background */
+            background: none;
+            color: var(--color-very-light-blue);
+            -webkit-text-fill-color: var(--color-very-light-blue);
+        }
+
+        .project-link-gradient {
+            /* Now using a solid color for better readability against the background */
+            background: none;
+            color: white;
+            -webkit-text-fill-color: white;
+        }
+
+        .aesthetic-font {
+            font-family: 'Playfair Display', serif;
+        }
+
+        #star-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+        
+        .content-container {
+            position: relative;
+            z-index: 10;
+        }
+
+        .contact-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: background-color 0.2s, transform 0.2s;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .contact-btn i {
+            margin-right: 0.5rem;
+        }
+
+        .btn-email { background-color: #374151; color: white; }
+        .btn-email:hover { background-color: #1f2937; }
+
+        .btn-behance { background-color: #1A7AFC; color: white; }
+        .btn-behance:hover { background-color: #1463C0; }
+
+        .btn-telegram { background-color: #0088CC; color: white; }
+        .btn-telegram:hover { background-color: #006699; }
+
+        .btn-whatsapp { background-color: #25D366; color: white; }
+        .btn-whatsapp:hover { background-color: #128C7E; }
+
+        /* Animation for text headings */
+        .text-animate {
+            animation: fadeInUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- The canvas for the background star and planet animation -->
+    <canvas id="star-canvas"></canvas>
+
+    <!-- Header Section -->
+    <header class="bg-white bg-opacity-70 backdrop-blur-sm shadow-sm py-4 fixed top-0 w-full z-20">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="text-xl font-bold text-gray-900 aesthetic-font">Mya Thet Mon</div>
+            <nav class="space-x-4 hidden md:block">
+                <a href="#about" class="text-gray-600 hover:text-gray-900 transition-colors duration-200">About</a>
+                <a href="#projects" class="text-gray-600 hover:text-gray-900 transition-colors duration-200">Portfolio</a>
+                <a href="#contact" class="text-gray-600 hover:text-gray-900 transition-colors duration-200">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="content-container pt-20">
+        <!-- About Section -->
+        <section id="about" class="container mx-auto px-4 py-12 md:py-24">
+            <div class="glass-card rounded-xl shadow-lg p-8 md:p-12 text-center" id="target-1">
+                <!-- Replace this placeholder with the URL of your own profile picture -->
+                <img src="https://drive.google.com/drive/home" alt="Profile Picture" class="w-32 h-32 rounded-full mx-auto mb-6 shadow-md">
+                <h1 class="text-4xl sm:text-5xl font-bold mb-4 gradient-text aesthetic-font text-animate">Mya Thet Mon</h1>
+                <p class="text-lg text-white max-w-2xl mx-auto">
+                    I am a passionate graphic designer who loves creating visually stunning and effective brand identities, logos, and digital art. My goal is to craft beautiful designs that tell a story and captivate the audience.
+                </p>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="container mx-auto px-4 py-12 md:py-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 gradient-text text-animate">My Personal Projects</h2>
+                <p class="text-md text-white mt-2">A few passion projects and personal explorations.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="glass-card rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between" id="target-2">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 gradient-text">Project Title 1</h3>
+                        <p class="text-white mb-4">A brief description of your first personal project. You can change this to describe the work you did, the tools you used, and what you learned.</p>
+                    </div>
+                    <a href="#" class="project-link-gradient hover:underline font-medium mt-4">View Project &rarr;</a>
+                </div>
+                <!-- Project Card 2 -->
+                <div class="glass-card rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between" id="target-3">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 gradient-text">Project Title 2</h3>
+                        <p class="text-white mb-4">A brief description of your second personal project. Use this space to talk about your design process and the final outcome.</p>
+                    </div>
+                    <a href="#" class="project-link-gradient hover:underline font-medium mt-4">View Project &rarr;</a>
+                </div>
+                <!-- Project Card 3 -->
+                <div class="glass-card rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow duration-300 flex flex-col justify-between" id="target-4">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2 gradient-text">Project Title 3</h3>
+                        <p class="text-white mb-4">A brief description of your third personal project. This could be anything from a digital illustration to a full web design concept.</p>
+                    </div>
+                    <a href="#" class="project-link-gradient hover:underline font-medium mt-4">View Project &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="container mx-auto px-4 py-12 md:py-24">
+            <div class="glass-card rounded-xl shadow-lg p-8 md:p-12 text-center">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 gradient-text">Get in Touch</h2>
+                <p class="text-white max-w-xl mx-auto mb-6">
+                    I'm currently open to new design opportunities. Feel free to reach out to me or check out my work on my favorite platforms.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center items-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="mailto:emeraldkyawwin@gmail.com" class="contact-btn btn-email">
+                        <i class="fas fa-envelope"></i> Email Me
+                    </a>
+                    <a href="https://www.behance.net/MyaThetBlacio" target="_blank" class="contact-btn btn-behance">
+                        <i class="fab fa-behance"></i> My Behance
+                    </a>
+                    <a href="https://t.me/@myathetmonmtm" target="_blank" class="contact-btn btn-telegram">
+                        <i class="fab fa-telegram-plane"></i> My Telegram
+                    </a>
+                    <a href="https://wa.me/+959421125485" target="_blank" class="contact-btn btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> My WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-white text-gray-600 py-6 text-center">
+        <p>&copy; 2024 Mya Thet Mon. All rights reserved.</p>
+    </footer>
+
+    <script>
+        const starCanvas = document.getElementById('star-canvas');
+        const starCtx = starCanvas.getContext('2d');
+        const stars = [];
+        const numStars = 80;
+
+        function resizeCanvas() {
+            starCanvas.width = window.innerWidth;
+            starCanvas.height = window.innerHeight;
+        }
+
+        // Star constructor to create the custom shape
+        function Star() {
+            this.x = Math.random() * starCanvas.width;
+            this.y = Math.random() * starCanvas.height;
+            this.size = Math.random() * 1.5 + 0.5;
+            this.opacity = 0;
+            this.opacitySpeed = Math.random() * 0.005 + 0.002;
+            this.phase = Math.random() * Math.PI * 2;
+        }
+
+        Star.prototype.draw = function() {
+            const sizeFactor = 1 + Math.sin(this.phase) * 0.5;
+            const currentSize = this.size * sizeFactor;
+            const longSpike = currentSize * 6;
+            const shortSpike = currentSize * 3;
+
+            starCtx.save();
+            starCtx.translate(this.x, this.y);
+            starCtx.beginPath();
+            
+            starCtx.moveTo(0, -longSpike);
+            starCtx.lineTo(shortSpike / 2, -shortSpike / 2);
+            starCtx.lineTo(longSpike, 0);
+            starCtx.lineTo(shortSpike / 2, shortSpike / 2);
+            starCtx.lineTo(0, longSpike);
+            starCtx.lineTo(-shortSpike / 2, shortSpike / 2);
+            starCtx.lineTo(-longSpike, 0);
+            starCtx.lineTo(-shortSpike / 2, -shortSpike / 2);
+            starCtx.closePath();
+
+            // Star color is now white to make them more visible
+            starCtx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+            starCtx.fill();
+            starCtx.restore();
+        };
+
+        Star.prototype.update = function() {
+            this.opacity += this.opacitySpeed;
+            if (this.opacity > 1 || this.opacity < 0) {
+                this.opacitySpeed *= -1;
+            }
+            this.phase += 0.05;
+        };
+        
+        function init() {
+            stars.length = 0;
+
+            // Initialize stars
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+            starCtx.clearRect(0, 0, starCanvas.width, starCanvas.height);
+            
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+        }
+        
+        // --- Event Listeners and Initialization ---
+        window.addEventListener('resize', () => {
+            resizeCanvas();
+            init();
+        });
+
+        window.onload = function() {
+            resizeCanvas();
+            init();
+            animate();
+
+            document.querySelector('#about h1').style.animationDelay = '0.5s';
+            document.querySelector('#projects h2').style.animationDelay = '1s';
+        };
+    </script>
+</body>
+</html>
